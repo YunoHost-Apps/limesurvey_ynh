@@ -7,7 +7,7 @@ name = "LimeSurvey"
 description.en = "Create and distribute surveys"
 description.fr = "Outil de création et diffusion de sondage"
 
-version = "7.0.14~ynh1"
+version = "7.15.1~ynh1"
 
 maintainers = ["ljf"]
 
@@ -60,8 +60,8 @@ ram.runtime = "50M"
 [resources]
     [resources.sources]
     [resources.sources.main]
-    url = "https://github.com/LimeSurvey/LimeSurvey/archive/refs/tags/7.0.14+260904.tar.gz"
-    sha256 = "fa36960d1411537eca05fbcab6d56e1ec8332a4021dd6e2d58b2ade5b0eb4e75"
+    url = "https://github.com/LimeSurvey/LimeSurvey/archive/refs/tags/7.15.1+261217.tar.gz"
+    sha256 = "5136f1451e05dcbf691f36f8af73a124993ba71fff7906952751df024f2d562a"
     autoupdate.strategy = "latest_github_tag"
     autoupdate.version_regex = "^(.*)\\+.*$"
 
@@ -85,7 +85,13 @@ ram.runtime = "50M"
     main.url = "/"
     admin.url = "/admin"
     admin.allowed = "admins"
-    admin.show_tile = false
+    admin.show_tile = true
+    
+    api.url = "/rest/v1"
+    api.auth_header = false
+    api.allowed = "visitors"
+    api.show_tile = false
+    api.protected = true
 
     [resources.apt]
     packages = [
